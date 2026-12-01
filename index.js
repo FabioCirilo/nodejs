@@ -6,11 +6,14 @@ const server = express()
 // Route params => /curso/2
 // Request body => { "nome": "nodejs", "tipo": "backend" }
 
-server.get('/curso/:id', (req, res) => {
-  //const nome = req.query.nome
-  const id = req.params.id
+const cursos = ['Node JS', 'JavaScript', 'React Native']
 
-  return res.json({ curso: `Id do curso: ${id}` })
+server.get('/curso/:index', (req, res) => {
+  //const nome = req.query.nome
+  //const id = req.params.id
+  const { index } = req.params
+
+  return res.json({ curso: `Curso: ${cursos[index]}` })
 })
 
 server.listen(3000)
